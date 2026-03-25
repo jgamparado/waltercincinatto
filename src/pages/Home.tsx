@@ -1,79 +1,104 @@
+import { motion } from "framer-motion";
 import walterProfile from "@/assets/walter-profile.jpg";
+import { ArrowRight } from "lucide-react";
+
+const links = [
+  {
+    href: "/lp",
+    emoji: "🔥",
+    label: "Aplique para a Mentoria",
+    highlight: true,
+  },
+  {
+    href: "#",
+    emoji: "📘",
+    label: "Ebook",
+    highlight: false,
+  },
+  {
+    href: "#",
+    emoji: "🎓",
+    label: "Treinamentos",
+    highlight: false,
+  },
+];
 
 const Home = () => {
   return (
     <main className="min-h-screen bg-background flex flex-col items-center relative overflow-hidden">
       {/* Background ambient lights */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute top-1/2 -left-32 w-[300px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[250px] h-[350px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Profile Section */}
-      <div className="flex items-center justify-center gap-4 pt-14 pb-6 px-6 w-full max-w-md relative z-10 animate-fade-in">
-        {/* Avatar with glowing orange ring */}
-        <div className="relative shrink-0">
-          <div className="absolute inset-0 rounded-full bg-primary/30 blur-xl scale-125" />
-          <div className="relative w-16 h-16 rounded-full p-[2px] bg-gradient-to-tr from-primary via-primary/80 to-primary/40 shadow-[0_0_30px_rgba(224,103,60,0.35)]">
+      <motion.div
+        className="flex flex-col items-center pt-16 pb-2 px-6 w-full max-w-md relative z-10"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        {/* Avatar */}
+        <div className="relative mb-4">
+          <div className="absolute inset-0 rounded-full bg-primary/30 blur-2xl scale-150" />
+          <div className="relative w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-primary via-primary/80 to-primary/40 shadow-[0_0_40px_rgba(224,103,60,0.4)]">
             <img
               src={walterProfile}
               alt="Walter Cincinatto"
-              className="w-full h-full rounded-full object-cover border-2 border-background"
+              className="w-full h-full rounded-full object-cover border-[3px] border-background"
             />
           </div>
         </div>
 
-        {/* Username */}
-        <p className="text-foreground font-display font-bold text-xl tracking-wide">
+        <p className="text-foreground font-display font-bold text-xl tracking-wide mb-1">
           @waltercincinatto
         </p>
-      </div>
-
-      {/* Bio placeholder */}
-      <div className="px-6 w-full max-w-md text-center mb-6 relative z-10">
-        <p className="text-muted-foreground text-sm leading-relaxed">
-          {/* Bio será adicionada */}
+        <p className="text-muted-foreground text-sm">
+          Vendedor Memorável
         </p>
-      </div>
+      </motion.div>
 
       {/* Divider label */}
-      <div className="flex items-center gap-2 mb-8 relative z-10 animate-fade-in" style={{ animationDelay: "0.15s" }}>
-        <span className="text-primary text-lg drop-shadow-[0_0_6px_rgba(224,103,60,0.5)]">✓</span>
-        <span className="text-foreground font-display font-semibold text-sm">
-          Links que podem te ajudar!
+      <motion.div
+        className="flex items-center gap-3 my-8 relative z-10"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+      >
+        <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/40" />
+        <span className="text-foreground font-display font-semibold text-xs uppercase tracking-[0.2em]">
+          Links que podem te ajudar
         </span>
-      </div>
+        <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/40" />
+      </motion.div>
 
       {/* Link cards */}
-      <div className="w-full max-w-md px-6 space-y-4 mb-8 relative z-10">
-        <a
-          href="/lp"
-          className="group block w-full rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 backdrop-blur-md hover:border-primary/60 hover:shadow-[0_0_24px_rgba(224,103,60,0.2)] transition-all duration-300 overflow-hidden hover-scale animate-fade-in px-6 py-5 text-center"
-          style={{ animationDelay: "0.3s" }}
-        >
-          <span className="text-foreground font-display font-bold text-base tracking-wide uppercase">
-            🔥 Aplique para a Mentoria
-          </span>
-        </a>
+      <div className="w-full max-w-md px-6 space-y-3 mb-10 relative z-10">
+        {links.map((link, i) => (
+          <motion.a
+            key={link.label}
+            href={link.href}
+            className={`group relative flex items-center gap-4 w-full rounded-2xl backdrop-blur-md transition-all duration-300 px-5 py-4 overflow-hidden ${
+              link.highlight
+                ? "bg-gradient-to-r from-primary/20 via-primary/10 to-transparent border border-primary/40 shadow-[0_0_20px_rgba(224,103,60,0.1)] hover:border-primary/70 hover:shadow-[0_0_35px_rgba(224,103,60,0.25)]"
+                : "bg-card/40 border border-border/30 hover:border-primary/40 hover:shadow-[0_0_25px_rgba(224,103,60,0.12)] hover:bg-card/60"
+            }`}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
+            whileHover={{ scale: 1.02, y: -2 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            {/* Hover shimmer */}
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent pointer-events-none" />
 
-        <a
-          href="#"
-          className="group block w-full rounded-xl bg-gradient-to-br from-card/70 to-card/40 border border-border/40 backdrop-blur-md hover:border-primary/50 hover:shadow-[0_0_20px_rgba(224,103,60,0.15)] transition-all duration-300 overflow-hidden hover-scale animate-fade-in px-6 py-5 text-center"
-          style={{ animationDelay: "0.4s" }}
-        >
-          <span className="text-foreground font-display font-bold text-base tracking-wide uppercase">
-            📘 Ebook
-          </span>
-        </a>
-
-        <a
-          href="#"
-          className="group block w-full rounded-xl bg-gradient-to-br from-card/70 to-card/40 border border-border/40 backdrop-blur-md hover:border-primary/50 hover:shadow-[0_0_20px_rgba(224,103,60,0.15)] transition-all duration-300 overflow-hidden hover-scale animate-fade-in px-6 py-5 text-center"
-          style={{ animationDelay: "0.5s" }}
-        >
-          <span className="text-foreground font-display font-bold text-base tracking-wide uppercase">
-            🎓 Treinamentos
-          </span>
-        </a>
+            <span className="text-2xl shrink-0">{link.emoji}</span>
+            <span className="text-foreground font-display font-bold text-sm tracking-wide uppercase flex-1">
+              {link.label}
+            </span>
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
+          </motion.a>
+        ))}
       </div>
 
       {/* Bottom gradient fade */}
