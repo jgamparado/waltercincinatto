@@ -6,7 +6,7 @@ const links = [
   {
     href: "/lp",
     emoji: "🔥",
-    label: "Aplique para a Mentoria",
+    label: "Mentoria Vendedor Memorável",
     highlight: true,
   },
   {
