@@ -31,8 +31,38 @@ const links = [
 ];
 
 const Home = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slideshowImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <main className="min-h-screen bg-background flex flex-col items-center relative overflow-hidden">
+      {/* Slideshow Background */}
+      <div className="fixed inset-0 z-0">
+        {slideshowImages.map((src, index) => (
+          <div
+            key={index}
+            className="absolute inset-0 transition-opacity duration-[1500ms] ease-in-out"
+            style={{ opacity: currentSlide === index ? 1 : 0 }}
+          >
+            <img
+              src={src}
+              alt=""
+              className="w-full h-full object-cover"
+              style={{
+                animation: currentSlide === index ? "kenburns 5s ease-in-out forwards" : "none",
+              }}
+            />
+          </div>
+        ))}
+        {/* Dark overlay */}
+        <div className="absolute inset-0" style={{ backgroundColor: "rgba(15, 20, 40, 0.78)" }} />
+      </div>
       {/* Background ambient lights */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute top-1/2 -left-32 w-[300px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
