@@ -77,8 +77,8 @@ const Home = () => {
       >
         {/* Avatar */}
         <div className="relative mb-4">
-          <div className="absolute inset-0 rounded-full bg-primary/30 blur-2xl scale-150" />
-          <div className="relative w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-primary via-primary/80 to-primary/40 shadow-[0_0_40px_rgba(224,103,60,0.4)]">
+          <div className="absolute inset-0 rounded-full blur-2xl scale-150" style={{ background: "conic-gradient(from 45deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34)" , opacity: 0.35 }} />
+          <div className="relative w-24 h-24 rounded-full p-[3px] shadow-[0_0_40px_rgba(238,42,123,0.35)]" style={{ background: "conic-gradient(from 45deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34)" }}>
             <img
               src={walterProfile}
               alt="Walter Cincinatto"
