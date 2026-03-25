@@ -1,0 +1,112 @@
+import { motion } from "framer-motion";
+
+const videos = [
+  {
+    id: "GEwX6HoJApw",
+    url: "https://www.youtube.com/embed/GEwX6HoJApw",
+    name: "Depoimento 1",
+    role: "Empresário",
+    result: "Resultados reais",
+  },
+  {
+    id: "bHdYlsu_Tuk",
+    url: "https://www.youtube.com/embed/bHdYlsu_Tuk",
+    name: "Depoimento 2",
+    role: "Empresário",
+    result: "Resultados reais",
+  },
+  {
+    id: "AeKqdKaj8h8",
+    url: "https://www.youtube.com/embed/AeKqdKaj8h8",
+    name: "Depoimento 3",
+    role: "Empresário",
+    result: "Resultados reais",
+  },
+];
+
+const VideoTestimonialsSection = () => {
+  return (
+    <section className="py-24 lg:py-32 section-deep relative overflow-hidden">
+      <div className="orb orb-orange w-[500px] h-[500px] -right-48 top-10" />
+      <div className="orb orb-blue w-[400px] h-[400px] -left-28 bottom-10" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2
+            className="font-display text-3xl md:text-4xl lg:text-5xl font-black mb-4"
+            style={{ letterSpacing: "-0.02em" }}
+          >
+            O que dizem os{" "}
+            <span className="gradient-text">empresários</span> que passaram
+            pelo método
+          </h2>
+
+          <div className="section-divider mx-auto mt-6 mb-4" />
+
+          <p className="text-muted-foreground text-lg font-light">
+            Resultados reais de quem aplicou o Método VENCER
+          </p>
+        </motion.div>
+
+        {/* Video Grid - 1 col mobile, 2 cols tablet, 4 cols desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto mt-14">
+          {videos.map((video, i) => (
+            <motion.div
+              key={video.id}
+              className="group relative"
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.6,
+                delay: i * 0.12,
+                ease: [0.25, 0.46, 0.45, 0.94],
+              }}
+            >
+              {/* Glow effect behind card */}
+              <div
+                className="absolute -inset-1 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(224, 103, 60, 0.2), rgba(59, 130, 246, 0.1))",
+                }}
+              />
+
+              {/* Card */}
+              <div className="relative glass-card overflow-hidden group-hover:border-primary/40 transition-all duration-500">
+                {/* Top accent line */}
+                <div
+                  className="h-[2px] w-full"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent)",
+                  }}
+                />
+
+                {/* Video embed */}
+                <div className="relative w-full" style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src={video.url}
+                    title={video.name}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default VideoTestimonialsSection;
