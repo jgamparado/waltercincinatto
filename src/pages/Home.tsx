@@ -54,6 +54,26 @@ const Home = () => {
             🔥 Aplique para a Mentoria
           </span>
         </a>
+
+        <a
+          href="#"
+          className="group block w-full rounded-xl bg-gradient-to-br from-card/70 to-card/40 border border-border/40 backdrop-blur-md hover:border-primary/50 hover:shadow-[0_0_20px_rgba(224,103,60,0.15)] transition-all duration-300 overflow-hidden hover-scale animate-fade-in px-6 py-5 text-center"
+          style={{ animationDelay: "0.4s" }}
+        >
+          <span className="text-foreground font-display font-bold text-base tracking-wide uppercase">
+            📘 Ebook
+          </span>
+        </a>
+
+        <a
+          href="#"
+          className="group block w-full rounded-xl bg-gradient-to-br from-card/70 to-card/40 border border-border/40 backdrop-blur-md hover:border-primary/50 hover:shadow-[0_0_20px_rgba(224,103,60,0.15)] transition-all duration-300 overflow-hidden hover-scale animate-fade-in px-6 py-5 text-center"
+          style={{ animationDelay: "0.5s" }}
+        >
+          <span className="text-foreground font-display font-bold text-base tracking-wide uppercase">
+            🎓 Treinamentos
+          </span>
+        </a>
       </div>
 
       {/* Bottom gradient fade */}
