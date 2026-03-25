@@ -43,23 +43,17 @@ const Home = () => {
         </span>
       </div>
 
-      {/* Link cards placeholders */}
+      {/* Link cards */}
       <div className="w-full max-w-md px-6 space-y-4 mb-8 relative z-10">
-        {[1, 2, 3].map((i) => (
-          <a
-            key={i}
-            href="#"
-            className="group block w-full h-28 rounded-xl bg-gradient-to-br from-card/70 to-card/40 border border-border/40 backdrop-blur-md hover:border-primary/50 hover:shadow-[0_0_20px_rgba(224,103,60,0.15)] transition-all duration-300 overflow-hidden hover-scale animate-fade-in"
-            style={{ animationDelay: `${0.2 + i * 0.1}s` }}
-          >
-            {/* Banner image placeholder */}
-            <div className="w-full h-full bg-gradient-to-br from-muted/20 to-muted/5 flex items-center justify-center">
-              <span className="text-muted-foreground/30 text-xs group-hover:text-muted-foreground/50 transition-colors">
-                Link {i}
-              </span>
-            </div>
-          </a>
-        ))}
+        <a
+          href="/lp"
+          className="group block w-full rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 backdrop-blur-md hover:border-primary/60 hover:shadow-[0_0_24px_rgba(224,103,60,0.2)] transition-all duration-300 overflow-hidden hover-scale animate-fade-in px-6 py-5 text-center"
+          style={{ animationDelay: "0.3s" }}
+        >
+          <span className="text-foreground font-display font-bold text-base tracking-wide uppercase">
+            🔥 Aplique para a Mentoria
+          </span>
+        </a>
       </div>
 
       {/* Bottom gradient fade */}
