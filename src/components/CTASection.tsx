@@ -33,7 +33,7 @@ const CTASection = () => {
           </h2>
 
           <p className="text-muted-foreground text-lg md:text-xl mb-10">
-            Agende sua mentoria e descubra o caminho para se tornar um{" "}
+            Preencha o Formulário da Mentoria e descubra o caminho para se tornar um{" "}
             <span className="text-foreground font-semibold">Vendedor Memorável</span>.
           </p>
 
