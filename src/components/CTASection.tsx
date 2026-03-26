@@ -33,7 +33,7 @@ const CTASection = () => {
           </h2>
 
           <p className="text-muted-foreground text-lg md:text-xl mb-10">
-            Agende sua consultoria e descubra o caminho para se tornar um{" "}
+            Agende sua mentoria e descubra o caminho para se tornar um{" "}
             <span className="text-foreground font-semibold">Vendedor Memorável</span>.
           </p>
 
@@ -47,12 +47,12 @@ const CTASection = () => {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
             >
-              Quero minha consultoria
+              Quero minha mentoria
             </motion.a>
           </div>
 
           <p className="text-muted-foreground text-sm mt-8">
-            Vagas limitadas · Consultoria personalizada
+            Vagas limitadas · Mentoria personalizada
           </p>
         </motion.div>
       </div>

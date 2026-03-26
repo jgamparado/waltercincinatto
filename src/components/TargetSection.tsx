@@ -23,7 +23,7 @@ const TargetSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          Esta consultoria é <span className="gradient-text glow-text-inline">para você</span> se...
+          Esta mentoria é <span className="gradient-text glow-text-inline">para você</span> se...
         </motion.h2>
 
         <div className="max-w-3xl mx-auto space-y-4">
