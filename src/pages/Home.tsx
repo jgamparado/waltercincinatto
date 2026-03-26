@@ -87,10 +87,10 @@ const Home = () => {
           </div>
         </div>
 
-        <p className="text-foreground font-display font-bold text-xl tracking-wide mb-1">
+        <p className="text-foreground font-noka font-bold text-xl tracking-wide mb-1">
           @waltercincinatto
         </p>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground font-noka text-sm">
           Vendedor Memorável
         </p>
       </motion.div>
@@ -103,7 +103,7 @@ const Home = () => {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/40" />
-        <span className="text-foreground font-display font-semibold text-xs uppercase tracking-[0.2em]">
+        <span className="text-foreground font-noka font-semibold text-xs uppercase tracking-[0.2em]">
           Links que podem te ajudar
         </span>
         <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/40" />
@@ -130,7 +130,7 @@ const Home = () => {
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent pointer-events-none" />
 
             <span className="text-2xl shrink-0">{link.emoji}</span>
-            <span className="text-foreground font-display font-bold text-sm tracking-wide uppercase flex-1">
+            <span className="text-foreground font-noka font-bold text-sm tracking-wide uppercase flex-1">
               {link.label}
             </span>
             <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
