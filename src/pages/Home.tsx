@@ -130,7 +130,7 @@ const Home = () => {
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent pointer-events-none" />
 
             <span className="text-2xl shrink-0">{link.emoji}</span>
-            <span className="text-foreground font-display font-bold text-sm tracking-wide uppercase flex-1">
+            <span className="text-foreground font-display font-extrabold text-sm tracking-wide uppercase flex-1">
               {link.label}
             </span>
             <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
