@@ -14,9 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Montserrat", "Inter", "system-ui", "sans-serif"],
-        noka: ["'NOKA'", "sans-serif"],
+        sans: ["'Google Sans'", "Inter", "system-ui", "sans-serif"],
+        display: ["'Google Sans'", "Montserrat", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
