@@ -87,10 +87,10 @@ const Home = () => {
           </div>
         </div>
 
-        <p className="text-foreground font-display font-bold text-xl tracking-wide mb-1">
+        <p className="text-foreground font-noka font-bold text-xl tracking-wide mb-1">
           @waltercincinatto
         </p>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground font-noka text-sm">
           Vendedor Memorável
         </p>
       </motion.div>
