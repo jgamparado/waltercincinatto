@@ -87,7 +87,7 @@ const Home = () => {
           </div>
         </div>
 
-        <p className="text-foreground font-display font-bold text-xl tracking-wide mb-1">
+        <p className="text-foreground font-bold text-xl tracking-wide mb-1" style={{ fontFamily: "'Montserrat', sans-serif" }}>
           @waltercincinatto
         </p>
         <p className="text-muted-foreground font-display text-sm">
