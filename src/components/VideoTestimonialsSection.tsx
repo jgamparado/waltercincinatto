@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Star } from "lucide-react";
 
 const videos = [
   {
@@ -31,6 +32,7 @@ const VideoTestimonialsSection = () => {
       <div className="orb orb-blue w-[400px] h-[400px] -left-28 bottom-10" />
 
       <div className="container mx-auto px-6 relative z-10">
+        {/* Header */}
         <motion.div
           className="text-center max-w-3xl mx-auto mb-6"
           initial={{ opacity: 0, y: 20 }}
@@ -38,6 +40,18 @@ const VideoTestimonialsSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
+          <div className="flex justify-center mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest"
+              style={{
+                background: "rgba(255,107,53,0.12)",
+                border: "1px solid rgba(255,107,53,0.25)",
+                color: "#FF8C42",
+              }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block" />
+              Depoimentos
+            </span>
+          </div>
+
           <h2
             className="font-display text-3xl md:text-4xl lg:text-5xl font-black mb-4"
             style={{ letterSpacing: "-0.02em" }}
@@ -47,19 +61,26 @@ const VideoTestimonialsSection = () => {
             pelo método
           </h2>
 
-          <div className="section-divider mx-auto mt-6 mb-4" />
+          <div className="section-divider mx-auto mt-6 mb-5" />
 
-          <p className="text-muted-foreground text-lg font-light">
+          {/* Stars */}
+          <div className="flex justify-center gap-1 mb-3">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+            ))}
+          </div>
+
+          <p className="text-muted-foreground text-base font-light">
             Resultados reais de quem aplicou o Método VENCER
           </p>
         </motion.div>
 
-        {/* Video Grid - 1 col mobile, 2 cols tablet, 4 cols desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto mt-14">
+        {/* Video Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto mt-12">
           {videos.map((video, i) => (
             <motion.div
               key={video.id}
-              className="group relative"
+              className="group relative flex flex-col"
               initial={{ opacity: 0, y: 40, scale: 0.95 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
@@ -69,27 +90,21 @@ const VideoTestimonialsSection = () => {
                 ease: [0.25, 0.46, 0.45, 0.94],
               }}
             >
-              {/* Glow effect behind card */}
+              {/* Glow */}
               <div
                 className="absolute -inset-1 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
                 style={{
-                  background:
-                    "linear-gradient(135deg, rgba(224, 103, 60, 0.2), rgba(59, 130, 246, 0.1))",
+                  background: "linear-gradient(135deg, rgba(224,103,60,0.2), rgba(59,130,246,0.1))",
                 }}
               />
 
               {/* Card */}
-              <div className="relative glass-card overflow-hidden group-hover:border-primary/40 transition-all duration-500">
-                {/* Top accent line */}
-                <div
-                  className="h-[2px] w-full"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent)",
-                  }}
-                />
+              <div className="relative glass-card overflow-hidden group-hover:border-primary/40 transition-all duration-500 flex flex-col">
+                {/* Top accent */}
+                <div className="h-[2px] w-full"
+                  style={{ background: "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent)" }} />
 
-                {/* Video embed */}
+                {/* Video */}
                 <div className="relative w-full" style={{ aspectRatio: "9/16" }}>
                   <iframe
                     src={video.url}
@@ -100,6 +115,7 @@ const VideoTestimonialsSection = () => {
                     loading="lazy"
                   />
                 </div>
+
               </div>
             </motion.div>
           ))}
