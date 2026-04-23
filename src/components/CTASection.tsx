@@ -76,11 +76,6 @@ const CTASection = () => {
               className="glow-btn inline-block text-primary-foreground font-display font-bold text-xl px-14 py-5 rounded-xl uppercase tracking-wide w-full sm:w-auto"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                if (typeof window !== "undefined" && (window as any).fbq) {
-                  (window as any).fbq("track", "Lead");
-                }
-              }}
             >
               Quero minha mentoria
             </motion.a>
