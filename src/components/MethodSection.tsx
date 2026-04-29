@@ -117,6 +117,21 @@ const MethodSection = () => {
           estratégia, sensibilidade e propósito. Você vai aprender a{" "}
           <span className="gradient-text font-bold">conduzir decisões</span>.
         </motion.p>
+
+        <motion.div
+          className="flex justify-center mt-10"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+        >
+          <a
+            href="#formulario"
+            className="glow-btn inline-block text-primary-foreground font-display font-bold text-xl lg:text-2xl px-14 lg:px-20 py-5 lg:py-7 rounded-xl uppercase tracking-wide"
+          >
+            Quero minha mentoria
+          </a>
+        </motion.div>
       </div>
     </section>
   );
