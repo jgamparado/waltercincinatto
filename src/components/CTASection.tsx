@@ -73,7 +73,7 @@ const CTASection = () => {
               href="https://form.respondi.app/8b3lZmVc"
               target="_blank"
               rel="noopener noreferrer"
-              className="glow-btn inline-block text-primary-foreground font-display font-bold text-xl px-14 py-5 rounded-xl uppercase tracking-wide w-full sm:w-auto"
+              className="glow-btn inline-block text-primary-foreground font-display font-bold text-xl lg:text-2xl px-14 lg:px-20 py-5 lg:py-7 rounded-xl uppercase tracking-wide w-full sm:w-auto"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
             >

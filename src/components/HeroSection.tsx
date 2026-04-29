@@ -66,7 +66,7 @@ const HeroSection = () => {
           >
             <a
               href="#formulario"
-              className="hero-cta inline-block text-primary-foreground font-display font-bold text-base px-10 py-4 rounded-xl uppercase tracking-wide"
+              className="hero-cta inline-block text-primary-foreground font-display font-bold text-base lg:text-xl px-10 lg:px-16 py-4 lg:py-6 rounded-xl uppercase tracking-wide"
             >
               Quero minha mentoria
             </a>
@@ -145,7 +145,7 @@ const HeroSection = () => {
             >
               <a
                 href="#formulario"
-                className="hero-cta inline-block text-primary-foreground font-display font-bold text-base px-10 py-4 rounded-xl uppercase tracking-wide"
+                className="hero-cta inline-block text-primary-foreground font-display font-bold text-base lg:text-xl px-10 lg:px-16 py-4 lg:py-6 rounded-xl uppercase tracking-wide"
               >
                 Quero minha mentoria
               </a>
